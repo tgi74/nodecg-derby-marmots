@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "teams": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "assetId": {
+            "type": "string",
+            "default": "roster-default"
+          },
+          "players": {
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "derbyName": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "pronouns": {
+                  "type": "string",
+                  "default": null
+                }
+              },
+              "required": [
+                "derbyName",
+                "number"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "currentMatch": {
+      "type": "integer"
+    },
+    "matches": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "highSeed": {
+            "type": "string"
+          },
+          "lowSeed": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "highSeed",
+          "lowSeed"
+        ]
+      }
+    }
+  },
+  "required": [
+    "teams",
+    "matches"
+  ]
+}

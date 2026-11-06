@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "streaming": {
+      "type": "boolean",
+      "default": false
+    },
+    "recording": {
+      "type": "boolean",
+      "default": false
+    },
+    "recordPaused": {
+      "type": "boolean",
+      "default": false
+    },
+    "scene": {
+      "type": "string",
+      "default": "Unknown"
+    },
+    "isSpeakMuted": {
+      "type": "boolean",
+      "default": false
+    },
+    "isAmbientMuted": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "streaming",
+    "scene"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "speakers": {
+      "type": "string",
+      "default": false
+    },
+    "infoVisible": {
+      "type": "boolean",
+      "default": false
+    },
+    "infoVisibleSections": {
+      "type": "array",
+      "default": ["poster", "roster", "time-to-derby"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "bannerVisible": {
+      "type": "boolean",
+      "default": false
+    },
+    "bannerVisibleSections": {
+      "type": "array",
+      "default": ["current-match", "next-match", "speakers"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "carolinaOverlayVisible": {
+      "type": "boolean",
+      "default": false
+    },
+    "carolinaStandardVisible": {
+      "type": "boolean",
+      "default": false
+    },
+    "carolinaStatsVisible": {
+      "type": "boolean",
+      "default": false
+    },
+    "rosterSlideshowTeam": {
+      "type": "string",
+      "default": ""
+    },
+    "rosterSlideshowDerbyNumber": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "required": [
+    "bannerVisibleSections"
+  ]
+}

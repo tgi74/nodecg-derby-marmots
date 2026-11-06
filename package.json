@@ -1,0 +1,165 @@
+{
+  "name": "nodecg-derby-marmots",
+  "version": "0.0.1",
+  "description": "NodeCG bundle for Roller Derby graphics used by The Cannibal Marmots for streaming; Based on zoton2's nodecg-vue-ts-template",
+  "homepage": "https://github.com/tgi74/nodecg-derby-marmots",
+  "bugs": {
+    "url": "https://github.com/tgi74/nodecg-derby-marmots/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tgi74/nodecg-derby-marmots.git"
+  },
+  "license": "MIT",
+  "author": "tgi74",
+  "type": "module",
+  "scripts": {
+    "autofix": "eslint --fix",
+    "prebuild": "trash ./extension && trash ./node_modules/.vite && trash ./shared/dist && trash ./dashboard && trash ./graphics",
+    "build": "vite build && tsc -b tsconfig.extension.json",
+    "lint": "eslint",
+    "schema-types": "nodecg schema-types",
+    "start": "npx nodecg start",
+    "watch": "conc -n B,E -c red,blue -k \"vite build --watch\" \"tsc -b -w --preserveWatchOutput tsconfig.extension.json\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@quasar/extras": "^1.17.0",
+    "@quasar/vite-plugin": "^1.10.0",
+    "@tsconfig/node22": "^22.0.2",
+    "@types/node": "^22.18.13",
+    "@unhead/vue": "^2.0.19",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/tsconfig": "^0.8.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-plugin-vue": "^10.5.1",
+    "nodecg": "^2.8.0",
+    "nodecg-vue-composable": "^1.1.0",
+    "quasar": "^2.18.5",
+    "sass-embedded": "^1.93.3",
+    "trash-cli": "^7.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2",
+    "vite": "^7.1.12",
+    "vite-plugin-checker": "^0.11.0",
+    "vite-plugin-nodecg": "^2.1.0",
+    "vue": "^3.5.22",
+    "vue-tsc": "^3.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite-plugin-nodecg>vite": "$vite"
+    }
+  },
+  "nodecg": {
+    "compatibleRange": "^2.3.0",
+    "assetCategories": [
+      {
+          "name": "poster",
+          "title": "Poster",
+          "allowedTypes": [
+              "jpg",
+              "jpeg",
+              "gif",
+              "png"
+          ]
+      },
+      {
+          "name": "roster",
+          "title": "Photos rosters (team-number)",
+          "allowedTypes": [
+              "jpg",
+              "jpeg",
+              "gif",
+              "png"
+          ]
+      },
+      {
+          "name": "icon",
+          "title": "Icones",
+          "allowedTypes": [
+              "jpg",
+              "jpeg",
+              "gif",
+              "png",
+              "svg"
+          ]
+      },
+      {
+          "name": "display-tick-background",
+          "title": "Display: tick background",
+          "allowedTypes": [
+              "jpg",
+              "jpeg",
+              "gif",
+              "png"
+          ]
+      },
+      {
+          "name": "display-font-title",
+          "title": "Display: font for titles",
+          "allowedTypes": [
+              "woff2",
+              "woff",
+              "otf",
+              "ttf"
+          ]
+      },
+      {
+          "name": "display-font-general",
+          "title": "Display: font for general text",
+          "allowedTypes": [
+              "woff2",
+              "woff",
+              "otf",
+              "ttf"
+          ]
+      },
+      {
+          "name": "music",
+          "title": "Musiques",
+          "allowedTypes": [
+              "mp3",
+              "ogg"
+          ]
+      }
+    ],
+    "dashboardPanels": [
+      {
+        "name": "tournament",
+        "title": "Tournament config",
+        "file": "tournament/main.html",
+        "width": 3
+      },
+      {
+        "name": "speak",
+        "title": "Speak",
+        "file": "speak/main.html",
+        "width": 1
+      },
+      {
+        "name": "derby",
+        "title": "Derby",
+        "file": "derby/main.html",
+        "width": 3
+      }
+    ],
+    "graphics": [
+      {
+        "file": "stream/main.html",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  "overrides": {
+    "vite-plugin-nodecg": {
+      "vite": "$vite"
+    }
+  },
+  "dependencies": {
+    "obs-websocket-js": "^5.0.8"
+  }
+}
