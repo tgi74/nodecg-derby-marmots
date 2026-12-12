@@ -4,7 +4,6 @@ import RosterSinglePlayer from './roster-single-player.vue';
 import { tournamentConfigReplicant, derbyDisplayReplicant } from '../../../browser_shared/replicants';
 
 const team = computed(() => tournamentConfigReplicant?.data?.teams.find(t => t.name === derbyDisplayReplicant?.data?.rosterSlideshowTeam));
-console.log(team);
 </script>
 
 <template>
