@@ -4,23 +4,21 @@ import TickDisplay from './tick-display/tick-display.vue';
 import InfoDisplay from './info-display/info-display.vue';
 import MusicPlayer from './music-player/music-player.vue';
 import CarolinaDisplay from './carolina/carolina-display.vue';
-import { useAssetReplicant, type Asset } from 'nodecg-vue-composable';
-import { type Ref } from 'vue';
+import { type Asset } from 'nodecg-vue-composable';
 import RosterSlideshow from './roster-slideshow/roster-slideshow.vue';
 
-const titleFontAssets: Ref<Asset[]> = useAssetReplicant('display-font-title', 'nodecg-derby-marmots');
-const generalFontAssets: Ref<Asset[]> = useAssetReplicant('display-font-general', 'nodecg-derby-marmots');
+const titleFontAssets = nodecg.Replicant('assets:display-font-title');
+const generalFontAssets = nodecg.Replicant('assets:display-font-general');
 
 
 useHead({ title: 'stream' }); // set the title of this page
 
-function add_fonts() {
-  const titleFont = new FontFace("title", `url('${titleFontAssets.value[0]?.url}')`, {});
-  document.fonts.add(titleFont);
-  const generalFont = new FontFace("general", `url('${generalFontAssets.value[0]?.url}')`, {});
-  document.fonts.add(generalFont);
-}
-setTimeout(add_fonts, 100);
+titleFontAssets.on('change', (newValue: Asset[]) => {
+  document.fonts.add(new FontFace("title", `url('${newValue[0]?.url}')`, {}));
+});
+generalFontAssets.on('change', (newValue: Asset[]) => {
+  document.fonts.add(new FontFace("general", `url('${newValue[0]?.url}')`, {}));
+});
 </script>
 
 <template>
