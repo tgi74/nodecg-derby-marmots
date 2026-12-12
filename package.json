@@ -122,7 +122,8 @@
           "title": "Musiques",
           "allowedTypes": [
               "mp3",
-              "ogg"
+              "ogg",
+              "m4a"
           ]
       }
     ],
