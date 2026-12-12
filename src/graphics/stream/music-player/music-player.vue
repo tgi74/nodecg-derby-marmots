@@ -4,35 +4,48 @@ import { useInterval } from 'quasar';
 
 const { registerInterval } = useInterval()
 
-function play() {
+function getAudio() {
   const element = document.getElementById('audio');
   const audio = (element as HTMLAudioElement);
-  if (audio) {
-    audio.play();
-  } else {
-    console.log("AAAAAAAH audio is not set!");
-    console.log(element);
-    console.log(audio);
-  }
+  return audio;
 }
 
 function next() {
   nodecg.sendMessage('music-next');
-  setTimeout(play, 100);
 }
-function updateProgress() {
-  const element = document.getElementById('audio');
-  const audio = (element as HTMLAudioElement);
+
+function tick() {
+  const audio = getAudio();
   if (!audio)
     return;
+
+  if (musicReplicant?.data?.playing) {
+    audio.volume = Math.min(audio.volume * 1.2, 1);
+    audio.play();
+  } else {
+    audio.volume = Math.max(audio.volume * 0.8, 0.1);
+    if (audio.volume <= 0.1)
+      audio.pause();
+  }
+  updateProgress();
+}
+
+let lastTrip = 0;
+
+function updateProgress() {
+  const audio = getAudio();
+  if (!audio)
+    return;
+  if (Math.abs(lastTrip - audio.currentTime) < 1)
+    return;
+  lastTrip = audio.currentTime;
   nodecg.sendMessage('music-progress', audio.currentTime/audio.duration, syncTime);
 }
 
 function syncTime(error: Error | undefined, result: number) {
   if (error)
     return;
-  const element = document.getElementById('audio');
-  const audio = (element as HTMLAudioElement);
+  const audio = getAudio();
   if (!audio)
     return;
   if (Math.abs(audio.currentTime / audio.duration - result) > 0.05) {
@@ -42,16 +55,14 @@ function syncTime(error: Error | undefined, result: number) {
   }
 }
 
-registerInterval(updateProgress, 1000);
-setTimeout(play, 100);
+registerInterval(tick, 100);
 </script>
 
 <template>
   <audio
-    v-if="musicReplicant?.data?.playing"
+    v-if="musicReplicant?.data"
     id="audio"
     :src="musicReplicant.data.url"
-    autoplay
     @ended="next"
   />
 </template>
