@@ -99,5 +99,5 @@ nodecg.listenFor('carolina-setInteractivePanel', async (panel: string, ack) => {
   }
 })
 
-connectToWS();
+setTimeout(connectToWS, 100);
 setInterval(ping, 30000);

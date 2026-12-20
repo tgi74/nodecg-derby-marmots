@@ -203,4 +203,4 @@ nodecg.listenFor('obs-setRecordPaused', async (paused: boolean, ack) => {
 });
 
 // Initialize
-connectToOBS();
+setTimeout(connectToOBS, 100);
