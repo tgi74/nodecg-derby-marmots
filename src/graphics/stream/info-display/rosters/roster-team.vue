@@ -27,10 +27,11 @@ const assets: Ref<Asset[]> = useAssetReplicant('roster', 'nodecg-derby-marmots')
     </div>
     <div id="player-container">
       <RosterElement
-        v-for="player in team.players"
+        v-for="player, i in team.players"
         :key="player.number"
         :team="team"
         :player="player"
+        :style="`--i: ${i}`"
       />
     </div>
   </div>
@@ -56,5 +57,13 @@ const assets: Ref<Asset[]> = useAssetReplicant('roster', 'nodecg-derby-marmots')
 }
 #player-container>* {
     flex: 1;
+    transform: translateX(30%);
+    opacity: 0;
+    animation: slide-in 0.5s ease-out forwards;
+    animation-delay: calc(var(--i) * 100ms + 1000ms);
+}
+
+@keyframes slide-in {
+    to { transform: translateX(0%); opacity: 1 }
 }
 </style>
