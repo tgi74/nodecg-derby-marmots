@@ -118,6 +118,13 @@
           ]
       },
       {
+          "name": "display-custom-css",
+          "title": "Display: custom CSS to apply globally",
+          "allowedTypes": [
+              "css"
+          ]
+      },
+      {
           "name": "music",
           "title": "Musiques",
           "allowedTypes": [

@@ -4,11 +4,13 @@ import TickDisplay from './tick-display/tick-display.vue';
 import InfoDisplay from './info-display/info-display.vue';
 import MusicPlayer from './music-player/music-player.vue';
 import CarolinaDisplay from './carolina/carolina-display.vue';
-import { type Asset } from 'nodecg-vue-composable';
+import { useAssetReplicant, type Asset } from 'nodecg-vue-composable';
 import RosterSlideshow from './roster-slideshow/roster-slideshow.vue';
+import type { Ref } from 'vue';
 
 const titleFontAssets = nodecg.Replicant('assets:display-font-title');
 const generalFontAssets = nodecg.Replicant('assets:display-font-general');
+const themeCustomCssAssets: Ref<Asset[]> = useAssetReplicant('display-custom-css', 'nodecg-derby-marmots');
 
 
 useHead({ title: 'stream' }); // set the title of this page
@@ -23,6 +25,12 @@ generalFontAssets.on('change', (newValue: Asset[]) => {
 
 <template>
   <div id="stream-main">
+    <link
+      v-for="css in themeCustomCssAssets"
+      :key="css.name"
+      rel="stylesheet"
+      :href="css.url"
+    >
     <div
       id="roster-slideshow"
       style="position: absolute; top: 0px; left: 0px; height: 100vh; width: 100vw"
