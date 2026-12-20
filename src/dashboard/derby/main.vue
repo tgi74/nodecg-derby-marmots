@@ -226,6 +226,14 @@ function save() {
       type="toggle"
       @update:model-value="save"
     />
+    <div style="margin-left: 20px">
+      <QOptionGroup
+        v-if="derbyDisplayReplicant?.data"
+        v-model="derbyDisplayReplicant.data.bannerVisibleCurrentSection"
+        :options="derbyDisplayReplicant.data.bannerVisibleSections?.map(s => ({ label: s, value: s }))"
+        @update:model-value="save"
+      />
+    </div>
     <br><hr><br>
     <QInput
       v-if="derbyDisplayReplicant?.data"
