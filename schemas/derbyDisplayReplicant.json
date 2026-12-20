@@ -11,6 +11,10 @@
       "type": "boolean",
       "default": false
     },
+    "infoVisibleCurrentSection": {
+      "type": "string",
+      "default": ""
+    },
     "infoVisibleSections": {
       "type": "array",
       "default": ["poster", "roster", "time-to-derby"],
@@ -21,6 +25,10 @@
     "bannerVisible": {
       "type": "boolean",
       "default": false
+    },
+    "bannerVisibleCurrentSection": {
+      "type": "string",
+      "default": ""
     },
     "bannerVisibleSections": {
       "type": "array",

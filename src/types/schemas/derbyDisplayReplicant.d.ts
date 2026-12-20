@@ -9,8 +9,10 @@
 export interface DerbyDisplayReplicant {
 	speakers?: boolean & string;
 	infoVisible?: boolean;
+	infoVisibleCurrentSection?: string;
 	infoVisibleSections?: string[];
 	bannerVisible?: boolean;
+	bannerVisibleCurrentSection?: string;
 	bannerVisibleSections: string[];
 	carolinaOverlayVisible?: boolean;
 	carolinaStandardVisible?: boolean;

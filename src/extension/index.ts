@@ -12,4 +12,5 @@ export default async (nodecg: NodeCGServerAPI) => {
   await import('./obs.js');
   await import('./carolina.js');
   await import('./music-playlist.js');
+  await import('./display-info-section.js');
 };

@@ -53,6 +53,9 @@ function setScene(sceneName: string) {
   nodecg.sendMessage('obs-setScene', sceneName);
 }
 function save() {
+  if (derbyDisplayReplicant?.data?.infoVisibleCurrentSection == 'roster')
+    derbyDisplayReplicant.data.infoVisibleCurrentSection = 'roster-0';// TODO: HACKY STUFF for panel selection
+
   derbyDisplayReplicant?.save();
   musicReplicant?.save();
 }
@@ -184,6 +187,14 @@ function save() {
       type="toggle"
       @update:model-value="save"
     />
+    <div style="margin-left: 20px">
+      <QOptionGroup
+        v-if="derbyDisplayReplicant?.data"
+        v-model="derbyDisplayReplicant.data.infoVisibleCurrentSection"
+        :options="derbyDisplayReplicant.data.infoVisibleSections?.map(s => ({ label: s, value: s }))"
+        @update:model-value="save"
+      />
+    </div>
     <br><hr>
     <QCheckbox
       v-if="derbyDisplayReplicant?.data"

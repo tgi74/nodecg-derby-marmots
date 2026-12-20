@@ -20,3 +20,4 @@ export const streamReplicant = hasDefault<Schemas.StreamReplicant>('streamReplic
 export const carolinaReplicant = hasDefault<Schemas.CarolinaReplicant>('carolinaReplicant');
 export const musicReplicant = hasDefault<Schemas.MusicReplicant>('musicReplicant');
 export const tournamentConfigReplicant = hasDefault<Schemas.TournamentConfigReplicant>('tournamentConfigReplicant');
+export const derbyDisplayReplicant = hasDefault<Schemas.DerbyDisplayReplicant>('derbyDisplayReplicant');
