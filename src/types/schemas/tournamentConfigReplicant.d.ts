@@ -10,9 +10,10 @@ export interface TournamentConfigReplicant {
 	teams: {
 		name: string;
 		assetId?: string;
+		displayStyle?: 'full' | 'short';
 		players?: {
 			derbyName: string;
-			number: string;
+			number?: string;
 			pronouns?: string;
 			[k: string]: unknown;
 		}[];

@@ -16,6 +16,11 @@
             "type": "string",
             "default": "roster-default"
           },
+          "displayStyle": {
+            "type": "string",
+            "enum": ["full", "short"],
+            "default": "full"
+          },
           "players": {
             "type": "array",
             "default": [],
@@ -26,7 +31,8 @@
                   "type": "string"
                 },
                 "number": {
-                  "type": "string"
+                  "type": "string",
+                  "default": null
                 },
                 "pronouns": {
                   "type": "string",
@@ -34,8 +40,7 @@
                 }
               },
               "required": [
-                "derbyName",
-                "number"
+                "derbyName"
               ]
             }
           }

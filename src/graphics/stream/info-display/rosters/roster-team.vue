@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { type PropType, type Ref } from 'vue';
 import RosterElement from './roster-element.vue';
+import ShortRosterElement from './short-roster-element.vue';
 import { useAssetReplicant, type Asset } from 'nodecg-vue-composable';
 import type { ArrayElement, TournamentConfigReplicant } from '../../../../types/schemas';
 
@@ -25,10 +26,24 @@ const assets: Ref<Asset[]> = useAssetReplicant('roster', 'nodecg-derby-marmots')
         :src="assets.find((a) => a.name == props.team.assetId)?.url"
       >
     </div>
-    <div id="player-container">
+    <div
+      v-if="team.displayStyle == 'short'"
+      id="player-container"
+    >
+      <ShortRosterElement
+        v-for="player, i in team.players"
+        :key="player.derbyName"
+        :player="player"
+        :style="`--i: ${i}`"
+      />
+    </div>
+    <div
+      v-else
+      id="player-container"
+    >
       <RosterElement
         v-for="player, i in team.players"
-        :key="player.number"
+        :key="player.derbyName"
         :team="team"
         :player="player"
         :style="`--i: ${i}`"
