@@ -27,7 +27,6 @@ function img() {
   <div id="roster">
     <link
       rel="preload"
-      fetchpriority="high"
       as="image"
       :href="img()"
     >
