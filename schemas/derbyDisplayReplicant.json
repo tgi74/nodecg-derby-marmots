@@ -53,7 +53,7 @@
       "type": "string",
       "default": ""
     },
-    "rosterSlideshowDerbyNumber": {
+    "rosterSlideshowDerbyName": {
       "type": "string",
       "default": ""
     }

@@ -18,5 +18,5 @@ export interface DerbyDisplayReplicant {
 	carolinaStandardVisible?: boolean;
 	carolinaStatsVisible?: boolean;
 	rosterSlideshowTeam?: string;
-	rosterSlideshowDerbyNumber?: string;
+	rosterSlideshowDerbyName?: string;
 }

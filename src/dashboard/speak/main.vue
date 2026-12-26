@@ -27,7 +27,7 @@ function save() {
     </div>
     <QBtn
       label="PASSER AU JEU"
-      :color="derbyDisplayReplicant!.data!.rosterSlideshowDerbyNumber ? 'orange' : 'red'"
+      :color="derbyDisplayReplicant!.data!.rosterSlideshowDerbyName ? 'orange' : 'red'"
       @click="() => { derbyDisplayReplicant!.data!.rosterSlideshowTeam = undefined; save() }"
     />
     <br><br>
@@ -38,16 +38,16 @@ function save() {
       <QBtn
         :label="`${pl.number} (${pl.derbyName})`"
         color="grey"
-        :disabled="pl.number === derbyDisplayReplicant.data.rosterSlideshowDerbyNumber"
-        @click="() => { derbyDisplayReplicant!.data!.rosterSlideshowDerbyNumber = pl.number; save() }"
+        :disabled="pl.derbyName === derbyDisplayReplicant.data.rosterSlideshowDerbyName"
+        @click="() => { derbyDisplayReplicant!.data!.rosterSlideshowDerbyName = pl.derbyName; save() }"
       />
       <br>
     </div>
     <QBtn
       label="Terminer"
       color="orange"
-      :disabled="!derbyDisplayReplicant.data.rosterSlideshowDerbyNumber"
-      @click="() => { derbyDisplayReplicant!.data!.rosterSlideshowDerbyNumber = undefined; save() }"
+      :disabled="!derbyDisplayReplicant.data.rosterSlideshowDerbyName"
+      @click="() => { derbyDisplayReplicant!.data!.rosterSlideshowDerbyName = undefined; save() }"
     />
     <br><hr><br>
     <QInput

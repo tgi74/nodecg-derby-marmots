@@ -13,19 +13,19 @@ const team = computed(() => tournamentConfigReplicant?.data?.teams.find(t => t.n
   >
     <transition name="slide-fade">
       <div
-        v-if="derbyDisplayReplicant?.data?.rosterSlideshowDerbyNumber"
+        v-if="derbyDisplayReplicant?.data?.rosterSlideshowDerbyName"
         id="roster-slideshow-gradient"
       />
     </transition>
     <div
       v-for="player in team.players"
       id="roster-slideshow-player"
-      :key="player.number"
+      :key="player.derbyName"
       style="height: 100%"
     >
       <transition name="slide-fade">
         <RosterSinglePlayer
-          v-if="derbyDisplayReplicant?.data?.rosterSlideshowDerbyNumber === player.number"
+          v-if="derbyDisplayReplicant?.data?.rosterSlideshowDerbyName === player.derbyName"
           :team="team"
           :player="player"
         />

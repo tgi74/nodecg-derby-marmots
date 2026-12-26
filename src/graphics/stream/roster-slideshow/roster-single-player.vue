@@ -19,7 +19,7 @@ const animation_class: Ref<string> = ref('roster-ann-1');
 const text_class: Ref<string> = ref('hide');
 
 function img() {
-  return assets.value.find((a) => a.name == `${props.team.assetId}-${props.player.number}`)?.url
+  return assets.value.find((a) => a.name == `${props.team.assetId}-${props.player.number ?? props.player.derbyName}`)?.url
     ?? assets.value.find((a) => a.name == `${props.team.assetId}-default`)?.url;
     //?? assets.value.find((a) => a.name == `-default`)?.url;
 }
@@ -46,6 +46,7 @@ setTimeout(() => animation_class.value = 'roster-ann-4', 2000);
       :style="`background: left/contain no-repeat url('${img()}')`"
     />
     <span
+      v-if="player.number"
       id="roster-number"
       :class="text_class"
     >#{{ player.number }}</span><br>

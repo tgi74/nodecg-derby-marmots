@@ -17,7 +17,7 @@ const props = defineProps({
 const assets: Ref<Asset[]> = useAssetReplicant('roster', 'nodecg-derby-marmots');
 
 function img() {
-  return assets.value.find((a) => a.name == `${props.team.assetId}-${props.player.number}`)?.url
+  return assets.value.find((a) => a.name == `${props.team.assetId}-${props.player.number ?? props.player.derbyName}`)?.url
     ?? assets.value.find((a) => a.name == `${props.team.assetId}-default`)?.url
     ?? assets.value.find((a) => a.name == `-default`)?.url;
 }
