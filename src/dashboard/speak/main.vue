@@ -33,10 +33,10 @@ function save() {
     <br><br>
     <div
       v-for="pl in tournamentConfigReplicant.data.teams.find(t => t.name === (derbyDisplayReplicant?.data?.rosterSlideshowTeam || ''))?.players"
-      :key="pl.number"
+      :key="pl.derbyName"
     >
       <QBtn
-        :label="`${pl.number} (${pl.derbyName})`"
+        :label="`${pl.number ?? ''} ${pl.derbyName}`"
         color="grey"
         :disabled="pl.derbyName === derbyDisplayReplicant.data.rosterSlideshowDerbyName"
         @click="() => { derbyDisplayReplicant!.data!.rosterSlideshowDerbyName = pl.derbyName; save() }"
