@@ -17,7 +17,6 @@ function get_all_info_sections() {
 function info_tick() {
   const sections = get_all_info_sections();
   if (sections.length == 0) {
-    derbyDisplayReplicant.value.infoVisibleCurrentSection = undefined;
     return;
   }
   if (!derbyDisplayReplicant.value.infoVisibleCurrentSection) {

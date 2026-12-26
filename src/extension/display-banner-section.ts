@@ -7,7 +7,6 @@ function get_all_banner_sections() {
 function banner_tick() {
   const sections = get_all_banner_sections();
   if (sections.length == 0) {
-    derbyDisplayReplicant.value.bannerVisibleCurrentSection = undefined;
     return;
   }
   if (!derbyDisplayReplicant.value.bannerVisibleCurrentSection) {
