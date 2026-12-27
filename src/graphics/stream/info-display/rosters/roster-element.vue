@@ -36,9 +36,12 @@ function img() {
     >
       <span id="roster-number">{{ player.number }}</span>
     </div>
-    <b id="roster-name">{{ player.derbyName }}</b>
+    <b
+      id="roster-name"
+      :class="player.derbyName.split(' ').findIndex(s => s.length >= 10 && s.length <= 12) != -1 ? 'fit-name' : ''"
+    >{{ player.derbyName }}</b>
     <br>
-    <span>{{ player.pronouns }}</span>
+    <span id="pronouns">{{ player.pronouns }}</span>
   </div>
 </template>
 
@@ -46,10 +49,10 @@ function img() {
 #roster {
     min-width: 150px;
     max-width: 150px;
-    height: 350px;
+    height: 300px;
     padding-left: 1vw;
-    text-wrap: wrap;
-    overflow-wrap: break-word;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 #roster-image {
     padding: 5px;
@@ -67,5 +70,12 @@ function img() {
 }
 #roster-name {
     font-size: 100%;
+}
+/* If a word in roster-name is too long to fit, shrink a little */
+.fit-name {
+    letter-spacing: -2px;
+}
+#pronouns {
+    font-size: 80%;
 }
 </style>

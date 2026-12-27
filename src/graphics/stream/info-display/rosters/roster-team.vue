@@ -55,7 +55,7 @@ const assets: Ref<Asset[]> = useAssetReplicant('roster', 'nodecg-derby-marmots')
 <style scoped>
 #team-header {
     display: inline-block;
-    padding-bottom: 10vh;
+    height: 15vh;
     text-align: center;
     width: 100%;
     font-size: 300%;
