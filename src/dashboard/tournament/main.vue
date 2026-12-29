@@ -33,12 +33,12 @@ function convert_csv_to_json() {
   const players = [];
   for (const line of lines.slice(1)) {
     const args = line.split('\t');
-    if (args.length == 0 || args[0] == '')
+    if (args.length == 0 || args[0]?.trim() == '')
       continue;
     players.push({
-      derbyName: args[headers["derbyname"] ?? 0],
-      number: args[headers["numéro"] ?? 1],
-      pronouns: args[headers["pronoms"] ?? 2]
+      derbyName: args[headers["derbyname"] ?? 0]?.trim(),
+      number: args[headers["numéro"] ?? 1]?.trim(),
+      pronouns: args[headers["pronoms"] ?? 2]?.trim()
     });
   }
   converter_text.value = JSON.stringify(players, null, 2);
