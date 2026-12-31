@@ -21,9 +21,11 @@ function connectToWS() {
 function onOpen() {
   register();
   nodecg.log.info('Connected to Carolina WS');
+  carolinaReplicant.value.isConnected = true;
 }
 
 function onClose() {
+  carolinaReplicant.value.isConnected = false;
   if (!ws)
     return;
 
@@ -48,7 +50,7 @@ function register() {
     return;
 
   try {
-    ws.send('{"action":"Register", "paths": ["ScoreBoard.Settings.Setting(Overlay.Interactive.Panel)"]}');
+    ws.send('{"action":"Register", "paths": ["ScoreBoard.Settings.Setting(Overlay.Interactive.Panel)", "ScoreBoard.CurrentGame.Team(1).Position(Jammer).PenaltyBox", "ScoreBoard.CurrentGame.Team(2).Position(Jammer).PenaltyBox"]}');
     nodecg.log.info('Registered');
   } catch (err) {
     nodecg.log.error('Failed to register', err);
@@ -69,6 +71,18 @@ function onMessage(ev: MessageEvent) {
     const panel = data["state"]["ScoreBoard.Settings.Setting(Overlay.Interactive.Panel)"];
     carolinaReplicant.value.panel = panel;
     nodecg.log.info('Updated panel: ' + panel);
+    return;
+  }
+  if (data["state"] && Object.keys(data["state"]).includes("ScoreBoard.CurrentGame.Team(1).Position(Jammer).PenaltyBox")) {
+    const isPenaltyBox = data["state"]["ScoreBoard.CurrentGame.Team(1).Position(Jammer).PenaltyBox"];
+    carolinaReplicant.value.team1JammerInBox = isPenaltyBox;
+    nodecg.log.info('Updated team1JammerInBox: ' + isPenaltyBox);
+    return;
+  }
+  if (data["state"] && Object.keys(data["state"]).includes("ScoreBoard.CurrentGame.Team(2).Position(Jammer).PenaltyBox")) {
+    const isPenaltyBox = data["state"]["ScoreBoard.CurrentGame.Team(2).Position(Jammer).PenaltyBox"];
+    carolinaReplicant.value.team2JammerInBox = isPenaltyBox;
+    nodecg.log.info('Updated team2JammerInBox: ' + isPenaltyBox);
     return;
   }
   nodecg.log.warn('Unhandled data: ' + json);

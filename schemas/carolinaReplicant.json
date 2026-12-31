@@ -3,9 +3,21 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "isConnected": {
+      "type": "boolean",
+      "default": false
+    },
     "panel": {
       "type": "string",
       "default": ""
+    },
+    "team1JammerInBox": {
+      "type": "boolean",
+      "default": false
+    },
+    "team2JammerInBox": {
+      "type": "boolean",
+      "default": false
     }
   },
   "required": [

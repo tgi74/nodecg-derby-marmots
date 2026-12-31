@@ -7,5 +7,8 @@
  */
 
 export interface CarolinaReplicant {
+	isConnected?: boolean;
 	panel: string;
+	team1JammerInBox?: boolean;
+	team2JammerInBox?: boolean;
 }
