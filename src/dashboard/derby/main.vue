@@ -22,7 +22,7 @@ function setRecordPaused(paused: boolean) {
   nodecg.sendMessage('obs-setRecordPaused', paused);
 }
 
-function setScene(sceneName: string) {
+function updateAutomations(sceneName: string) {
   const previousSceneName = streamReplicant?.data?.scene;
   if (sceneName.startsWith('JEU') && derbyDisplayReplicant?.data && musicReplicant?.data && !previousSceneName?.startsWith('JEU')) {
     derbyDisplayReplicant.data.infoVisible = false;
@@ -49,6 +49,11 @@ function setScene(sceneName: string) {
     derbyDisplayReplicant.data.infoVisible = false;
     derbyDisplayReplicant.data.bannerVisible = true;
     save();
+  }
+}
+function setScene(sceneName: string) {
+  if (derbyDisplayReplicant?.data?.automationsEnabled) {
+    updateAutomations(sceneName);
   }
   nodecg.sendMessage('obs-setScene', sceneName);
 }
@@ -80,6 +85,14 @@ function save() {
       />
     </QBtnGroup>
     <br><br>
+    <QCheckbox
+      v-if="derbyDisplayReplicant?.data"
+      v-model:model-value="derbyDisplayReplicant.data.automationsEnabled"
+      label="auto."
+      color="grey"
+      @update:model-value="save"
+    />
+    <br>
     <QBtnGroup>
       <QBtn
         color="red-10"

@@ -7,7 +7,8 @@
  */
 
 export interface DerbyDisplayReplicant {
-	speakers?: boolean & string;
+	automationsEnabled?: boolean;
+	speakers?: string;
 	infoVisible?: boolean;
 	infoVisibleCurrentSection?: string;
 	infoVisibleSections?: string[];

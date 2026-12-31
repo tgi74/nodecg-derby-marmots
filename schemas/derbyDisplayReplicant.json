@@ -3,9 +3,13 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "automationsEnabled": {
+      "type": "boolean",
+      "default": false
+    },
     "speakers": {
       "type": "string",
-      "default": false
+      "default": ""
     },
     "infoVisible": {
       "type": "boolean",
