@@ -33,7 +33,7 @@ import { carolinaReplicant, derbyDisplayReplicant } from '../../../browser_share
   opacity: 0;
 }
 #powerjam {
-    margin-left: 5vw;
+    margin-left: 1vw;
     margin-right: 5vw;
     opacity: 80%;
 }
