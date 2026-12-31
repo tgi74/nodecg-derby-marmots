@@ -15,6 +15,7 @@ export interface DerbyDisplayReplicant {
 	bannerVisible?: boolean;
 	bannerVisibleCurrentSection?: string;
 	bannerVisibleSections: string[];
+	carolinaPowerjamVisible?: boolean;
 	carolinaOverlayVisible?: boolean;
 	carolinaStandardVisible?: boolean;
 	carolinaStatsVisible?: boolean;

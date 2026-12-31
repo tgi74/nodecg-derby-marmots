@@ -41,6 +41,10 @@
         "type": "string"
       }
     },
+    "carolinaPowerjamVisible": {
+      "type": "boolean",
+      "default": false
+    },
     "carolinaOverlayVisible": {
       "type": "boolean",
       "default": false

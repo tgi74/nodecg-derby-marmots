@@ -7,6 +7,7 @@ import CarolinaDisplay from './carolina/carolina-display.vue';
 import { useAssetReplicant, type Asset } from 'nodecg-vue-composable';
 import RosterSlideshow from './roster-slideshow/roster-slideshow.vue';
 import type { Ref } from 'vue';
+import PowerjamWidget from './carolina/powerjam-widget.vue';
 
 const titleFontAssets = nodecg.Replicant('assets:display-font-title');
 const generalFontAssets = nodecg.Replicant('assets:display-font-general');
@@ -54,6 +55,12 @@ generalFontAssets.on('change', (newValue: Asset[]) => {
       style="position: absolute; bottom: 0px; right: 0px; height: 20vh; width: 30vw"
     >
       <TickDisplay />
+    </div>
+    <div
+      id="powerjam-widget-root"
+      style="position: absolute; bottom: 0px; left: 0px; height: 7vh; width: 30vw"
+    >
+      <PowerjamWidget />
     </div>
     <MusicPlayer />
   </div>

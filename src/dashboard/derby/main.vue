@@ -28,6 +28,7 @@ function updateAutomations(sceneName: string) {
     derbyDisplayReplicant.data.infoVisible = false;
     derbyDisplayReplicant.data.bannerVisible = false;
     derbyDisplayReplicant.data.carolinaOverlayVisible = true;
+    derbyDisplayReplicant.data.carolinaPowerjamVisible = true;
     derbyDisplayReplicant.data.carolinaStatsVisible = false;
     musicReplicant.data.playing = false;
     setMute('Speak', false);
@@ -39,6 +40,7 @@ function updateAutomations(sceneName: string) {
     derbyDisplayReplicant.data.infoVisible = true;
     derbyDisplayReplicant.data.bannerVisible = true;
     derbyDisplayReplicant.data.carolinaOverlayVisible = false;
+    derbyDisplayReplicant.data.carolinaPowerjamVisible = false;
     derbyDisplayReplicant.data.carolinaStatsVisible = false;
     musicReplicant.data.playing = true;
     setMute('Speak', true);
@@ -157,6 +159,13 @@ function save() {
       v-if="derbyDisplayReplicant?.data"
       v-model:model-value="derbyDisplayReplicant.data.carolinaOverlayVisible"
       label="Afficher Overlay Carolina"
+      @update:model-value="save"
+    />
+    <br>
+    <QCheckbox
+      v-if="derbyDisplayReplicant?.data"
+      v-model:model-value="derbyDisplayReplicant.data.carolinaPowerjamVisible"
+      label="Afficher Powerjams"
       @update:model-value="save"
     />
     <br>
