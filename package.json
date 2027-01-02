@@ -63,7 +63,9 @@
               "jpg",
               "jpeg",
               "gif",
-              "png"
+              "png",
+              "jxl",
+              "webp"
           ]
       },
       {
@@ -73,7 +75,9 @@
               "jpg",
               "jpeg",
               "gif",
-              "png"
+              "png",
+              "jxl",
+              "webp"
           ]
       },
       {
@@ -84,7 +88,9 @@
               "jpeg",
               "gif",
               "png",
-              "svg"
+              "svg",
+              "jxl",
+              "webp"
           ]
       },
       {
@@ -94,7 +100,9 @@
               "jpg",
               "jpeg",
               "gif",
-              "png"
+              "png",
+              "jxl",
+              "webp"
           ]
       },
       {
