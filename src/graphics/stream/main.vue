@@ -9,6 +9,7 @@ import RosterSlideshow from './roster-slideshow/roster-slideshow.vue';
 import type { Ref } from 'vue';
 import PowerjamWidget from './carolina/powerjam-widget.vue';
 
+const bgAssets = nodecg.Replicant('assets:display-bg');
 const titleFontAssets = nodecg.Replicant('assets:display-font-title');
 const generalFontAssets = nodecg.Replicant('assets:display-font-general');
 const themeCustomCssAssets: Ref<Asset[]> = useAssetReplicant('display-custom-css', 'nodecg-derby-marmots');
@@ -16,6 +17,13 @@ const themeCustomCssAssets: Ref<Asset[]> = useAssetReplicant('display-custom-css
 
 useHead({ title: 'stream' }); // set the title of this page
 
+bgAssets.on('change', (newValue: Asset[]) => {
+  if (!newValue[0])
+    return;
+  const style = document.createElement("style");
+  document.head.appendChild(style);
+  style.sheet!.insertRule(`body { background: url('${newValue[0].url}') center/cover no-repeat; }`, 0);
+});
 titleFontAssets.on('change', (newValue: Asset[]) => {
   document.fonts.add(new FontFace("title", `url('${newValue[0]?.url}')`, {}));
 });
@@ -75,6 +83,7 @@ body {
     color: white;
     font-family: 'general';
     font-size: 175%;
+    height: 100vh;
 }
 h1,h2,h3,h4,h5,.title {
     font-family: 'title';

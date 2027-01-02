@@ -106,6 +106,18 @@
           ]
       },
       {
+          "name": "display-bg",
+          "title": "Display: background (leave empty for OBS integration)",
+          "allowedTypes": [
+            "jpg",
+            "jpeg",
+            "gif",
+            "png",
+            "jxl",
+            "webp"
+        ]
+      },
+      {
           "name": "display-font-title",
           "title": "Display: font for titles",
           "allowedTypes": [
