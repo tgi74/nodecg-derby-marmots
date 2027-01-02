@@ -69,6 +69,8 @@ const assets: Ref<Asset[]> = useAssetReplicant('roster', 'nodecg-derby-marmots')
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 #player-container>* {
     flex: 1;

@@ -50,7 +50,8 @@ function img() {
     min-width: 150px;
     max-width: 150px;
     height: 300px;
-    padding-left: 1vw;
+    padding-left: 0.5vw;
+    padding-right: 0.5vw;
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
